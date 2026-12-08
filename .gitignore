@@ -1,0 +1,16 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.worktrees/
+.aider*
+artifacts/
+*.svg
+*.png
+!docs/**/*.svg
+!docs/**/*.png
