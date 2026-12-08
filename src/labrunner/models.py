@@ -40,7 +40,7 @@ class LimaSpec(SessionSpec):
     """Zero-mount Lima VM specification (Ubuntu on macOS Apple Silicon)."""
 
     driver: Literal["lima"] = "lima"
-    image: str = "template://ubuntu-24.04"
+    image: str = "template:_images/ubuntu-24.04"
     arch: str = "aarch64"
     vm_type: str = "vz"
     cpus: int = 2
@@ -64,13 +64,19 @@ class LimaSpec(SessionSpec):
             "vmType": self.vm_type,
             "arch": self.arch,
             "os": "Linux",
-            "images": [{"location": self.image}],
             "cpus": self.cpus,
             "memory": self.memory,
             "disk": self.disk,
             "mounts": [],
             "containerd": {"system": False, "user": False},
         }
+        if self.image.startswith("template://"):
+            tpl_name = self.image.removeprefix("template://")
+            config["base"] = [f"template:_images/{tpl_name}"]
+        elif self.image.startswith("template:"):
+            config["base"] = [self.image]
+        else:
+            config["images"] = [{"location": self.image}]
         return yaml.safe_dump(config, sort_keys=False, default_flow_style=False)
 
 

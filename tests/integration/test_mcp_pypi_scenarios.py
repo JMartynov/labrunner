@@ -25,6 +25,12 @@ REPORT = "/tmp/work/mcp_pypi_report.md"
 
 
 async def _provision(session: object) -> None:
+    await session.run(
+        "sudo DEBIAN_FRONTEND=noninteractive apt-get update && "
+        "sudo DEBIAN_FRONTEND=noninteractive apt-get install -y python3-venv",
+        check=True,
+        timeout=300,
+    )
     await session.run("python3 -m venv /tmp/work/venv", check=True, timeout=300)
     await session.run(f"{VENV}/bin/pip install --upgrade pip", check=True, timeout=600)
     await session.run(

@@ -107,7 +107,7 @@ class _SshPtyTransport(PtyTransport):
             return
         self._closed = True
         self._reader.cancel()
-        with contextlib.suppress(Exception):
+        with contextlib.suppress(asyncio.CancelledError, Exception):
             await self._reader
         with contextlib.suppress(Exception):
             self._process.terminate()
